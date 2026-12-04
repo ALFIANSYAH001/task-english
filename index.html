@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General English Interactive Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, sans-serif; }
+    .active-category { background: #2563eb; color: white; }
+    .option { transition: .2s; }
+    .option:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+    .correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534; }
+    .wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-slate-950 text-white">
+  <div class="max-w-6xl mx-auto px-5 py-5 flex justify-between items-center">
+    <div>
+      <h1 class="text-xl font-bold">English<span class="text-blue-400">Lab.</span></h1>
+      <p class="text-xs text-slate-400">Interactive Learning Simulator</p>
+    </div>
+    <span class="text-xs bg-blue-500/20 text-blue-300 px-3 py-2 rounded-full"> SUBJECT GENERAL ENGLISH</span>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-5 py-8">
+
+  <section class="mb-8">
+    <p class="text-blue-600 font-semibold text-sm mb-2">WELCOME TO ENGLISH LAB</p>
+    <h2 class="text-3xl md:text-4xl font-bold mb-3">Practice Your English Skills.</h2>
+    <p class="text-slate-500 max-w-2xl">
+      Improve your everyday and workplace English through interactive
+      questions, practical examples, and instant feedback.
+    </p>
+  </section>
+
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white p-5 rounded-2xl border">
+      <p class="text-xs text-slate-500">Total Categories</p>
+      <h3 class="text-2xl font-bold mt-1">07</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl border">
+      <p class="text-xs text-slate-500">Total Questions</p>
+      <h3 id="totalQuestions" class="text-2xl font-bold mt-1">56</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl border">
+      <p class="text-xs text-slate-500">Your Score</p>
+      <h3 id="totalScore" class="text-2xl font-bold mt-1">0</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl border">
+      <p class="text-xs text-slate-500">Completed</p>
+      <h3 id="completed" class="text-2xl font-bold mt-1">0/56</h3>
+    </div>
+  </section>
+
+  <div class="grid lg:grid-cols-12 gap-6">
+
+    <!-- SIDEBAR -->
+    <aside class="lg:col-span-4">
+      <div class="bg-white border rounded-2xl p-5">
+        <h3 class="font-bold text-lg mb-1">Learning Topics</h3>
+        <p class="text-sm text-slate-500 mb-4">Choose a category to start.</p>
+        <div id="categories" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-blue-950 text-white rounded-2xl p-5 mt-5">
+        <h3 class="font-bold mb-2">Learning Tips</h3>
+        <p class="text-sm text-blue-200 leading-relaxed">
+          Read each question carefully. Choose the best answer and
+          understand why it is correct. Practice regularly to improve
+          your English communication skills.
+        </p>
+      </div>
+    </aside>
+
+    <!-- QUIZ AREA -->
+    <section class="lg:col-span-8">
+      <div class="bg-white border rounded-2xl p-5 md:p-7">
+
+        <div class="flex justify-between items-center mb-5">
+          <div>
+            <p class="text-xs text-blue-600 font-bold uppercase">Current Lesson</p>
+            <h3 id="categoryTitle" class="text-xl font-bold mt-1">Greeting & Introduction</h3>
+          </div>
+          <span id="questionNumber" class="bg-blue-50 text-blue-700 px-3 py-2 rounded-lg text-sm font-bold">
+            1 / 8
+          </span>
+        </div>
+
+        <div class="w-full bg-slate-100 h-2 rounded-full mb-6">
+          <div id="progress" class="bg-blue-600 h-2 rounded-full transition-all" style="width:12.5%"></div>
+        </div>
+
+        <div id="quizContent">
+          <div class="bg-slate-50 rounded-xl p-5 mb-6">
+            <p class="text-xs text-slate-400 font-semibold mb-3">QUESTION</p>
+            <h4 id="question" class="text-lg font-semibold leading-relaxed"></h4>
+            <p id="translation" class="text-sm text-slate-500 mt-2"></p>
+          </div>
+
+          <div id="options" class="space-y-3"></div>
+
+          <div id="feedback" class="hidden mt-5 rounded-xl p-4 text-sm"></div>
+
+          <div class="flex justify-between gap-3 mt-7">
+            <button onclick="previousQuestion()" id="prevBtn"
+              class="px-5 py-3 border rounded-xl font-semibold text-sm hover:bg-slate-50 disabled:opacity-40">
+              ← Previous
+            </button>
+            <button onclick="nextQuestion()" id="nextBtn"
+              class="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold text-sm hover:bg-blue-700 disabled:opacity-40">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <div id="result" class="hidden text-center py-10">
+          <div class="text-5xl mb-4">🏆</div>
+          <h3 class="text-2xl font-bold">Lesson Completed!</h3>
+          <p class="text-slate-500 mt-2">You have finished this category.</p>
+          <div class="bg-blue-50 rounded-2xl p-6 my-6">
+            <p class="text-sm text-slate-500">Your Result</p>
+            <h2 id="finalScore" class="text-5xl font-bold text-blue-600 my-2">0%</h2>
+            <p id="resultDetail" class="text-sm text-slate-600"></p>
+          </div>
+          <button onclick="restartCategory()"
+            class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold">
+            Practice Again
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- EXAMPLE SECTION -->
+  <section class="mt-10">
+    <div class="mb-5">
+      <p class="text-blue-600 font-bold text-xs">LEARNING MATERIAL</p>
+      <h2 class="text-2xl font-bold mt-1">English Expressions & Examples</h2>
+      <p class="text-slate-500 text-sm mt-1">Learn common expressions used in daily life and at work.</p>
+    </div>
+    <div id="materials" class="grid md:grid-cols-2 gap-4"></div>
+  </section>
+
+  <footer class="text-center py-10 text-sm text-slate-400">
+    <p>© 2026 EnglishLab Interactive Simulator</p>
+    <p class="mt-1">Learn • Practice • Improve</p>
+  </footer>
+
+</main>
+
+<script>
+const lessons = [
+{
+ title:"Greeting & Introduction",
+ description:"Greeting people and introducing yourself.",
+ examples:[
+  ["Hello!","Halo!"],
+  ["Good morning!","Selamat pagi!"],
+  ["How are you today?","Apa kabar hari ini?"],
+  ["My name is Alex.","Nama saya Alex."],
+  ["Nice to meet you.","Senang bertemu denganmu."]
+ ],
+ questions:[
+  ["What do you say when you meet someone in the morning?",["Good night","Good morning","Goodbye","See you"],1,"Good morning means selamat pagi."],
+  ["How do you introduce your name?",["I am fine","My name is John","See you later","Thank you"],1,"My name is... digunakan untuk memperkenalkan nama."],
+  ["What is the correct response to 'How are you?'",["I am fine, thank you","Good night","My name is Anna","You are welcome"],0,"I am fine, thank you berarti saya baik, terima kasih."],
+  ["What do you say when meeting someone for the first time?",["Goodbye","Nice to meet you","I'm sorry","Never mind"],1,"Nice to meet you berarti senang bertemu denganmu."],
+  ["Which expression is used to say goodbye?",["Hello","Good morning","See you later","How are you"],2,"See you later berarti sampai jumpa nanti."],
+  ["Someone says 'Hi, I'm David.' What is the best response?",["Nice to meet you, David","I'm sorry","Good night","I disagree"],0,"Nice to meet you adalah respons yang sopan."],
+  ["How do you ask someone's name?",["Where are you?","What is your name?","How old is your bag?","What are you doing yesterday?"],1,"What is your name? berarti siapa namamu?"],
+  ["Which one is a formal greeting?",["Hey bro!","What's up?","Good afternoon, Sir.","Yo!"],2,"Good afternoon, Sir adalah sapaan formal."]
+ ]
+},
+{
+ title:"Offering Something",
+ description:"Offering help, food, drinks, or services.",
+ examples:[
+  ["Can I help you?","Bisa saya bantu?"],
+  ["Would you like some coffee?","Apakah kamu ingin kopi?"],
+  ["May I help you with that?","Bolehkah saya membantu?"],
+  ["Would you like me to open the door?","Mau saya bukakan pintunya?"],
+  ["No, thank you.","Tidak, terima kasih."]
+ ],
+ questions:[
+  ["How do you offer someone a drink?",["Would you like some tea?","Where is my tea?","I drank tea","I hate tea"],0,"Would you like some tea? adalah tawaran minuman."],
+  ["Someone looks confused. What can you say?",["Can I help you?","Go away!","See you","Good night"],0,"Can I help you? digunakan untuk menawarkan bantuan."],
+  ["What is the best response to 'Would you like some coffee?'",["Yes, please","I am sorry","Goodbye","Never mind"],0,"Yes, please adalah jawaban menerima tawaran."],
+  ["How do you politely refuse an offer?",["No!","No, thank you.","Go away!","I don't care."],1,"No, thank you adalah penolakan yang sopan."],
+  ["Which expression offers assistance?",["May I help you carry that?","I don't know you","What time is it?","I am hungry"],0,"May I help you merupakan ungkapan menawarkan bantuan."],
+  ["Your friend is carrying many books. You say...",["Can I help you carry those books?","Give me your phone","I'm busy","See you tomorrow"],0,"Ungkapan tersebut menawarkan bantuan."],
+  ["What does 'Would you like me to call a taxi?' mean?",["Mau saya panggilkan taksi?","Saya naik taksi","Di mana taksi?","Saya tidak suka taksi"],0,"Would you like me to... digunakan untuk menawarkan sesuatu."],
+  ["Which is a polite offer at the office?",["Let me help you with the report.","Do it yourself!","That's not my problem.","Stop working!"],0,"Ungkapan ini menawarkan bantuan dalam pekerjaan."]
+ ]
+},
+{
+ title:"Saying Sorry & Thank",
+ description:"Apologizing and expressing gratitude.",
+ examples:[
+  ["I'm sorry.","Saya minta maaf."],
+  ["I apologize for the mistake.","Saya meminta maaf atas kesalahan tersebut."],
+  ["Thank you very much.","Terima kasih banyak."],
+  ["I really appreciate your help.","Saya sangat menghargai bantuanmu."],
+  ["You're welcome.","Sama-sama."]
+ ],
+ questions:[
+  ["You accidentally step on someone's foot. What do you say?",["Thank you","I'm sorry","Congratulations","Good morning"],1,"I'm sorry digunakan untuk meminta maaf."],
+  ["What is the correct response to 'Thank you'?",["You're welcome","I'm sorry","Goodbye","Never mind"],0,"You're welcome berarti sama-sama."],
+  ["Which expression shows gratitude?",["I don't care","Thank you very much","I'm angry","Leave me alone"],1,"Thank you very much berarti terima kasih banyak."],
+  ["You made a mistake at work. What should you say?",["I apologize for the mistake.","It's your fault.","Whatever.","Good luck."],0,"I apologize adalah ungkapan permintaan maaf formal."],
+  ["What does 'I appreciate your help' mean?",["Saya menghargai bantuanmu","Saya menolak bantuanmu","Saya membutuhkan uang","Saya tidak mengenalmu"],0,"I appreciate berarti saya menghargai."],
+  ["Your friend helps you finish an assignment. You say...",["Thank you for your help.","I hate this.","Good night.","I'm late."],0,"Ungkapan terima kasih atas bantuan."],
+  ["Which one is a polite apology?",["Sorry about that.","I don't care.","Not my business.","Stop talking."],0,"Sorry about that adalah permintaan maaf."],
+  ["Someone says 'I'm sorry I'm late.' What is a suitable response?",["That's okay.","Thank you very much.","Nice to meet you.","Congratulations!"],0,"That's okay berarti tidak apa-apa."]
+ ]
+},
+{
+ title:"Congratulating & Complimenting",
+ description:"Giving congratulations and compliments.",
+ examples:[
+  ["Congratulations on your success!","Selamat atas kesuksesanmu!"],
+  ["Well done!","Kerja bagus!"],
+  ["You look great today.","Kamu terlihat keren hari ini."],
+  ["That's an amazing presentation.","Presentasimu luar biasa."],
+  ["I'm proud of you.","Saya bangga padamu."]
+ ],
+ questions:[
+  ["Your friend wins a competition. What do you say?",["I'm sorry","Congratulations!","Good night","Never mind"],1,"Congratulations digunakan untuk memberi selamat."],
+  ["Which expression gives a compliment?",["You look great today.","Where are you?","I am hungry.","See you tomorrow."],0,"You look great today adalah pujian."],
+  ["Your colleague finishes a difficult project. You say...",["Well done!","I don't care.","I'm sorry.","Goodbye."],0,"Well done berarti kerja bagus."],
+  ["What does 'I'm proud of you' mean?",["Saya bangga padamu","Saya marah padamu","Saya tidak mengenalmu","Saya kecewa"],0,"I'm proud of you merupakan ungkapan kebanggaan."],
+  ["Which sentence congratulates someone on graduation?",["Happy graduation!","Good morning!","I'm sorry!","See you!"],0,"Happy graduation digunakan untuk mengucapkan selamat wisuda."],
+  ["Your friend gives a great presentation. You say...",["That's an amazing presentation!","That's terrible!","I don't know.","Never mind."],0,"Ungkapan ini memberikan pujian terhadap presentasi."],
+  ["Which one is a compliment about someone's work?",["Your work is excellent.","Where is your work?","I lost my work.","I hate working."],0,"Your work is excellent berarti pekerjaanmu sangat bagus."],
+  ["Someone says 'You did a great job!' What is a good response?",["Thank you!","I'm sorry!","Goodbye!","I disagree!"],0,"Thank you adalah respons yang sopan atas pujian."]
+ ]
+},
+{
+ title:"Asking & Giving Information",
+ description:"Asking for and providing information.",
+ examples:[
+  ["Where do you live?","Di mana kamu tinggal?"],
+  ["What time does the meeting start?","Jam berapa rapat dimulai?"],
+  ["Could you tell me the way?","Bisakah kamu memberi tahu arah?"],
+  ["The office is on the second floor.","Kantor berada di lantai dua."],
+  ["The meeting starts at 9 AM.","Rapat dimulai pukul 9 pagi."]
+ ],
+ questions:[
+  ["How do you ask someone's address?",["Where do you live?","How are you?","What do you like?","Who are you?"],0,"Where do you live? menanyakan tempat tinggal."],
+  ["You want to know the time of a meeting. You ask...",["What time does the meeting start?","Where do you sleep?","How old are you?","Do you like coffee?"],0,"What time digunakan untuk menanyakan waktu."],
+  ["What is the correct answer to 'Where is the library?'",["It is next to the classroom.","I am happy.","At 8 AM.","My name is John."],0,"It is next to the classroom memberikan informasi lokasi."],
+  ["Which question asks for someone's phone number?",["What is your phone number?","How are you?","Where are you going?","What is your job?"],0,"What is your phone number menanyakan nomor telepon."],
+  ["Someone asks 'How do I get to the station?' You answer...",["Go straight and turn left.","I am hungry.","Thank you.","Good morning."],0,"Jawaban tersebut memberikan informasi arah."],
+  ["What does 'The office is on the second floor' mean?",["Kantor di lantai dua","Kantor tutup","Kantor di luar kota","Kantor di lantai satu"],0,"Second floor berarti lantai dua."],
+  ["How do you ask about someone's occupation?",["What do you do for a living?","What do you eat?","Where is your bag?","How is the weather?"],0,"Pertanyaan tersebut menanyakan pekerjaan seseorang."],
+  ["Which expression politely requests information?",["Could you tell me the schedule?","Give me that now!","I don't care.","Go away!"],0,"Could you tell me merupakan bentuk pertanyaan sopan."]
+ ]
+},
+{
+ title:"Asking & Giving Opinion",
+ description:"Expressing and responding to opinions.",
+ examples:[
+  ["What do you think about this idea?","Apa pendapatmu tentang ide ini?"],
+  ["In my opinion...","Menurut pendapat saya..."],
+  ["I think it is a good idea.","Saya pikir itu ide yang bagus."],
+  ["I agree with you.","Saya setuju denganmu."],
+  ["I see your point, but I disagree.","Saya mengerti pendapatmu, tetapi saya tidak setuju."]
+ ],
+ questions:[
+  ["How do you ask someone's opinion?",["What do you think about this?","Where are you?","How old are you?","What is your name?"],0,"What do you think digunakan untuk meminta pendapat."],
+  ["Which phrase expresses an opinion?",["In my opinion...","Good night!","Thank you!","I'm sorry!"],0,"In my opinion berarti menurut pendapat saya."],
+  ["Someone asks your opinion about online learning. You say...",["I think it is useful.","Where is my book?","I'm sorry.","Goodbye."],0,"I think digunakan untuk menyampaikan pendapat."],
+  ["What does 'I agree with you' mean?",["Saya setuju denganmu","Saya tidak tahu","Saya minta maaf","Saya tidak suka"],0,"I agree berarti saya setuju."],
+  ["How do you politely disagree?",["I see your point, but I disagree.","You are stupid.","That's nonsense.","Be quiet!"],0,"Ungkapan tersebut menunjukkan ketidaksetujuan secara sopan."],
+  ["Which question asks for an opinion?",["How do you feel about this plan?","Where is the toilet?","What time is it?","Who is your teacher?"],0,"How do you feel about... meminta pendapat atau perasaan."],
+  ["Your friend says teamwork is important. You agree by saying...",["Absolutely, I agree.","I don't care.","Never talk to me.","I'm sorry."],0,"Absolutely, I agree menunjukkan persetujuan."],
+  ["What does 'From my point of view' mean?",["Dari sudut pandang saya","Menurut teman saya","Saya tidak setuju","Saya tidak tahu"],0,"From my point of view adalah ungkapan pendapat."]
+ ]
+},
+{
+ title:"Like & Dislike",
+ description:"Expressing preferences and dislikes.",
+ examples:[
+  ["I like listening to music.","Saya suka mendengarkan musik."],
+  ["I love reading books.","Saya sangat suka membaca buku."],
+  ["I don't like spicy food.","Saya tidak suka makanan pedas."],
+  ["I'm not a fan of horror movies.","Saya bukan penggemar film horor."],
+  ["My favorite hobby is playing football.","Hobi favorit saya bermain sepak bola."]
+ ],
+ questions:[
+  ["How do you express something you like?",["I like coffee.","I hate coffee.","I am sorry.","Goodbye."],0,"I like berarti saya suka."],
+  ["What does 'I dislike noisy places' mean?",["Saya tidak suka tempat berisik","Saya suka tempat ramai","Saya tinggal di tempat ramai","Saya mencari tempat"],0,"Dislike berarti tidak suka."],
+  ["Which sentence expresses a strong preference?",["I love listening to music.","I am at home.","I am tired.","Where are you?"],0,"I love menunjukkan rasa suka yang kuat."],
+  ["Your friend asks about your hobby. You answer...",["I enjoy playing football.","I'm sorry.","Good morning.","I disagree."],0,"I enjoy berarti saya menikmati atau suka."],
+  ["What is the opposite of 'I like it'?",["I dislike it.","I love it.","I enjoy it.","I prefer it."],0,"Dislike merupakan lawan kata dari like."],
+  ["Which expression means 'Saya sangat menyukai film itu'?",["I really love that movie.","I don't know that movie.","I hate that movie.","I watch television."],0,"I really love menunjukkan sangat menyukai."],
+  ["How do you politely express dislike?",["I'm not really into spicy food.","That food is disgusting!","I hate everything!","Go away!"],0,"I'm not really into merupakan cara halus menyampaikan ketidaksukaan."],
+  ["Someone asks 'Do you like working in a team?' You respond positively...",["Yes, I enjoy working with others.","No, I hate everyone.","I am sleepy.","Where is the office?"],0,"Yes, I enjoy menunjukkan respons positif."]
+ ]
+}
+];
+
+let category = 0;
+let questionIndex = 0;
+let answers = {};
+let finished = {};
+let selected = null;
+
+function getKey() {
+ return category + "-" + questionIndex;
+}
+
+function getAnsweredCount() {
+ return Object.keys(answers).length;
+}
+
+function getScore() {
+ return Object.values(answers).filter(a => a.correct).length;
+}
+
+function renderCategories() {
+ const el = document.getElementById("categories");
+ el.innerHTML = lessons.map((lesson,i) => `
+  <button onclick="selectCategory(${i})"
+   class="w-full text-left p-3 rounded-xl border flex items-center gap-3 transition
+   ${category===i ? 'active-category border-blue-600':'hover:bg-slate-50 border-slate-100'}">
+   <span class="flex-1 min-w-0">
+    <span class="block text-sm font-semibold">${i+1}. ${lesson.title}</span>
+    <span class="block text-xs ${category===i?'text-blue-100':'text-slate-400'}">
+      ${lesson.questions.length} Questions
+    </span>
+   </span>
+   <span class="text-xs">${finished[i] ? '✓' : ''}</span>
+  </button>
+ `).join("");
+}
+
+function renderMaterials() {
+ document.getElementById("materials").innerHTML = lessons.map((lesson,i)=>`
+  <div class="bg-white border rounded-2xl p-5">
+   <div class="flex items-center gap-3 mb-4">
+    <div>
+     <h3 class="font-bold">${lesson.title}</h3>
+     <p class="text-xs text-slate-400">${lesson.description}</p>
+    </div>
+   </div>
+   <div class="space-y-3">
+    ${lesson.examples.map(ex=>`
+     <div class="border-t pt-3">
+      <p class="font-semibold text-sm">${ex[0]}</p>
+      <p class="text-xs text-slate-500 mt-1">${ex[1]}</p>
+     </div>
+    `).join("")}
+   </div>
+  </div>
+ `).join("");
+}
+
+function updateStats() {
+ document.getElementById("totalScore").textContent = getScore();
+ document.getElementById("completed").textContent =
+  `${getAnsweredCount()}/${lessons.reduce((n,l)=>n+l.questions.length,0)}`;
+}
+
+function selectCategory(i) {
+ category = i;
+ questionIndex = 0;
+ renderCategories();
+ renderQuiz();
+}
+
+function renderQuiz() {
+ const lesson = lessons[category];
+ const q = lesson.questions[questionIndex];
+ const key = getKey();
+ const previous = answers[key];
+
+ document.getElementById("categoryTitle").textContent = lesson.title;
+ document.getElementById("questionNumber").textContent =
+  `${questionIndex+1} / ${lesson.questions.length}`;
+ document.getElementById("progress").style.width =
+  `${((questionIndex+1)/lesson.questions.length)*100}%`;
+ document.getElementById("question").textContent = q[0];
+ document.getElementById("translation").textContent = q[3].includes("berarti") ? "" : "";
+ document.getElementById("options").innerHTML = q[1].map((option,i)=>`
+  <button onclick="checkAnswer(${i})"
+   ${previous ? "disabled" : ""}
+   class="option w-full border border-slate-200 rounded-xl p-4 text-left text-sm font-medium
+   ${previous && i===q[2]?'correct':''}
+   ${previous && previous.choice===i && !previous.correct?'wrong':''}">
+   <span class="inline-flex w-7 h-7 rounded-lg bg-slate-100 items-center justify-center mr-3 text-xs">
+    ${String.fromCharCode(65+i)}
+   </span>${option}
+  </button>
+ `).join("");
+
+ const feedback = document.getElementById("feedback");
+ feedback.classList.toggle("hidden",!previous);
+ if(previous) {
+  feedback.className = `mt-5 rounded-xl p-4 text-sm ${previous.correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800'}`;
+  feedback.innerHTML = `<b>${previous.correct?'✓ Correct!':'✗ Incorrect!'}</b><br>
+   ${q[3]} ${!previous.correct?'<br>Correct answer: '+q[1][q[2]]:''}`;
+ }
+
+ document.getElementById("prevBtn").disabled = questionIndex===0;
+ document.getElementById("nextBtn").disabled = !previous;
+ document.getElementById("nextBtn").textContent =
+  questionIndex===lesson.questions.length-1 ? "See Results →":"Next Question →";
+
+ document.getElementById("quizContent").classList.remove("hidden");
+ document.getElementById("result").classList.add("hidden");
+ updateStats();
+}
+
+function checkAnswer(choice) {
+ const q = lessons[category].questions[questionIndex];
+ const key = getKey();
+ if(answers[key]) return;
+
+ answers[key] = {
+  choice,
+  correct:choice===q[2]
+ };
+ renderQuiz();
+}
+
+function nextQuestion() {
+ if(!answers[getKey()]) return;
+
+ if(questionIndex < lessons[category].questions.length-1) {
+  questionIndex++;
+  renderQuiz();
+ } else {
+  showResult();
+ }
+}
+
+function previousQuestion() {
+ if(questionIndex>0) {
+  questionIndex--;
+  renderQuiz();
+ }
+}
+
+function showResult() {
+ const lesson = lessons[category];
+ const result = lesson.questions.reduce((n,q,i)=>
+  n+(answers[category+"-"+i]?.correct?1:0),0);
+ const percentage = Math.round(result/lesson.questions.length*100);
+
+ finished[category] = true;
+ document.getElementById("quizContent").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("finalScore").textContent = percentage+"%";
+ document.getElementById("resultDetail").textContent =
+  `You answered ${result} out of ${lesson.questions.length} questions correctly.`;
+ renderCategories();
+ updateStats();
+}
+
+function restartCategory() {
+ lessons[category].questions.forEach((q,i)=>{
+  delete answers[category+"-"+i];
+ });
+ delete finished[category];
+ questionIndex = 0;
+ renderCategories();
+ renderQuiz();
+}
+
+renderCategories();
+renderMaterials();
+renderQuiz();
+</script>
+</body>
+</html>
