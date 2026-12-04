@@ -2,163 +2,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>General English Interactive Simulator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: Inter, sans-serif; }
-    .active-category { background: #2563eb; color: white; }
-    .option { transition: .2s; }
-    .option:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
-    .correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534; }
-    .wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnglishLab - Interactive Simulator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:Inter,system-ui,sans-serif}
+.active-category{background:#2563eb!important;color:white}
+.option{transition:.2s}
+.option:hover:not(:disabled){background:#eff6ff;border-color:#2563eb}
+.correct{background:#dcfce7!important;border-color:#16a34a!important;color:#166534}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important;color:#991b1b}
+button:disabled{cursor:not-allowed}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-800">
 
 <header class="bg-slate-950 text-white">
-  <div class="max-w-6xl mx-auto px-5 py-5 flex justify-between items-center">
-    <div>
-      <h1 class="text-xl font-bold">English<span class="text-blue-400">Lab.</span></h1>
-      <p class="text-xs text-slate-400">Interactive Learning Simulator</p>
-    </div>
-    <span class="text-xs bg-blue-500/20 text-blue-300 px-3 py-2 rounded-full"> SUBJECT GENERAL ENGLISH</span>
+ <div class="max-w-6xl mx-auto px-5 py-5 flex justify-between items-center">
+  <div>
+   <h1 class="text-xl font-bold">English<span class="text-blue-400">Lab.</span></h1>
+   <p class="text-xs text-slate-400">Interactive Learning Simulator</p>
   </div>
+  <span class="text-xs bg-blue-500/20 text-blue-300 px-3 py-2 rounded-full">GENERAL ENGLISH</span>
+ </div>
 </header>
 
 <main class="max-w-6xl mx-auto px-5 py-8">
 
-  <section class="mb-8">
-    <p class="text-blue-600 font-semibold text-sm mb-2">WELCOME TO ENGLISH LAB</p>
-    <h2 class="text-3xl md:text-4xl font-bold mb-3">Practice Your English Skills.</h2>
-    <p class="text-slate-500 max-w-2xl">
-      Improve your everyday and workplace English through interactive
-      questions, practical examples, and instant feedback.
-    </p>
-  </section>
+<!-- HERO -->
+<section class="mb-8">
+ <p class="text-blue-600 font-semibold text-sm mb-2">WELCOME TO ENGLISH LAB</p>
+ <h2 class="text-3xl md:text-4xl font-bold mb-3">Practice Your English Skills.</h2>
+ <p class="text-slate-500 max-w-2xl">
+  Improve your everyday and workplace English through interactive
+  questions, practical examples, and instant feedback.
+ </p>
+</section>
 
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-    <div class="bg-white p-5 rounded-2xl border">
-      <p class="text-xs text-slate-500">Total Categories</p>
-      <h3 class="text-2xl font-bold mt-1">07</h3>
-    </div>
-    <div class="bg-white p-5 rounded-2xl border">
-      <p class="text-xs text-slate-500">Total Questions</p>
-      <h3 id="totalQuestions" class="text-2xl font-bold mt-1">56</h3>
-    </div>
-    <div class="bg-white p-5 rounded-2xl border">
-      <p class="text-xs text-slate-500">Your Score</p>
-      <h3 id="totalScore" class="text-2xl font-bold mt-1">0</h3>
-    </div>
-    <div class="bg-white p-5 rounded-2xl border">
-      <p class="text-xs text-slate-500">Completed</p>
-      <h3 id="completed" class="text-2xl font-bold mt-1">0/56</h3>
-    </div>
-  </section>
+<!-- PARTICIPANT -->
+<section class="bg-white border rounded-2xl p-5 mb-8">
+ <div class="flex items-center gap-3 mb-4">
+  <div class="bg-blue-100 p-3 rounded-xl text-2xl">👤</div>
+  <div>
+   <h3 class="font-bold text-lg">Participant Information</h3>
+   <p class="text-sm text-slate-500">Enter your name before starting the quiz.</p>
+  </div>
+ </div>
 
-  <div class="grid lg:grid-cols-12 gap-6">
+ <div class="flex flex-col sm:flex-row gap-3">
+  <input id="playerInput" type="text" maxlength="50"
+   placeholder="Enter your full name..."
+   class="flex-1 border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
 
-    <!-- SIDEBAR -->
-    <aside class="lg:col-span-4">
-      <div class="bg-white border rounded-2xl p-5">
-        <h3 class="font-bold text-lg mb-1">Learning Topics</h3>
-        <p class="text-sm text-slate-500 mb-4">Choose a category to start.</p>
-        <div id="categories" class="space-y-2"></div>
-      </div>
+  <button onclick="savePlayer()"
+   class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700">
+   Save Name
+  </button>
+ </div>
+ <p id="playerStatus" class="text-sm mt-3 text-slate-500">
+  No participant registered.
+ </p>
+</section>
 
-      <div class="bg-blue-950 text-white rounded-2xl p-5 mt-5">
-        <h3 class="font-bold mb-2">Learning Tips</h3>
-        <p class="text-sm text-blue-200 leading-relaxed">
-          Read each question carefully. Choose the best answer and
-          understand why it is correct. Practice regularly to improve
-          your English communication skills.
-        </p>
-      </div>
-    </aside>
+<!-- STATS -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+ <div class="bg-white p-5 rounded-2xl border">
+  <p class="text-xs text-slate-500">Total Categories</p>
+  <h3 class="text-2xl font-bold mt-1">07</h3>
+ </div>
+ <div class="bg-white p-5 rounded-2xl border">
+  <p class="text-xs text-slate-500">Total Questions</p>
+  <h3 class="text-2xl font-bold mt-1">56</h3>
+ </div>
+ <div class="bg-white p-5 rounded-2xl border">
+  <p class="text-xs text-slate-500">Correct Answers</p>
+  <h3 id="totalScore" class="text-2xl font-bold mt-1">0</h3>
+ </div>
+ <div class="bg-white p-5 rounded-2xl border">
+  <p class="text-xs text-slate-500">Answered</p>
+  <h3 id="completed" class="text-2xl font-bold mt-1">0/56</h3>
+ </div>
+</section>
 
-    <!-- QUIZ AREA -->
-    <section class="lg:col-span-8">
-      <div class="bg-white border rounded-2xl p-5 md:p-7">
+<!-- MAIN QUIZ -->
+<div class="grid lg:grid-cols-12 gap-6">
 
-        <div class="flex justify-between items-center mb-5">
-          <div>
-            <p class="text-xs text-blue-600 font-bold uppercase">Current Lesson</p>
-            <h3 id="categoryTitle" class="text-xl font-bold mt-1">Greeting & Introduction</h3>
-          </div>
-          <span id="questionNumber" class="bg-blue-50 text-blue-700 px-3 py-2 rounded-lg text-sm font-bold">
-            1 / 8
-          </span>
-        </div>
-
-        <div class="w-full bg-slate-100 h-2 rounded-full mb-6">
-          <div id="progress" class="bg-blue-600 h-2 rounded-full transition-all" style="width:12.5%"></div>
-        </div>
-
-        <div id="quizContent">
-          <div class="bg-slate-50 rounded-xl p-5 mb-6">
-            <p class="text-xs text-slate-400 font-semibold mb-3">QUESTION</p>
-            <h4 id="question" class="text-lg font-semibold leading-relaxed"></h4>
-            <p id="translation" class="text-sm text-slate-500 mt-2"></p>
-          </div>
-
-          <div id="options" class="space-y-3"></div>
-
-          <div id="feedback" class="hidden mt-5 rounded-xl p-4 text-sm"></div>
-
-          <div class="flex justify-between gap-3 mt-7">
-            <button onclick="previousQuestion()" id="prevBtn"
-              class="px-5 py-3 border rounded-xl font-semibold text-sm hover:bg-slate-50 disabled:opacity-40">
-              ← Previous
-            </button>
-            <button onclick="nextQuestion()" id="nextBtn"
-              class="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold text-sm hover:bg-blue-700 disabled:opacity-40">
-              Next Question →
-            </button>
-          </div>
-        </div>
-
-        <div id="result" class="hidden text-center py-10">
-          <div class="text-5xl mb-4">🏆</div>
-          <h3 class="text-2xl font-bold">Lesson Completed!</h3>
-          <p class="text-slate-500 mt-2">You have finished this category.</p>
-          <div class="bg-blue-50 rounded-2xl p-6 my-6">
-            <p class="text-sm text-slate-500">Your Result</p>
-            <h2 id="finalScore" class="text-5xl font-bold text-blue-600 my-2">0%</h2>
-            <p id="resultDetail" class="text-sm text-slate-600"></p>
-          </div>
-          <button onclick="restartCategory()"
-            class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold">
-            Practice Again
-          </button>
-        </div>
-
-      </div>
-    </section>
+ <aside class="lg:col-span-4">
+  <div class="bg-white border rounded-2xl p-5">
+   <h3 class="font-bold text-lg mb-1">Learning Topics</h3>
+   <p class="text-sm text-slate-500 mb-4">Choose a category to start.</p>
+   <div id="categories" class="space-y-2"></div>
   </div>
 
-  <!-- EXAMPLE SECTION -->
-  <section class="mt-10">
-    <div class="mb-5">
-      <p class="text-blue-600 font-bold text-xs">LEARNING MATERIAL</p>
-      <h2 class="text-2xl font-bold mt-1">English Expressions & Examples</h2>
-      <p class="text-slate-500 text-sm mt-1">Learn common expressions used in daily life and at work.</p>
-    </div>
-    <div id="materials" class="grid md:grid-cols-2 gap-4"></div>
-  </section>
+  <div class="bg-blue-950 text-white rounded-2xl p-5 mt-5">
+   <h3 class="font-bold mb-2">Learning Tips</h3>
+   <p class="text-sm text-blue-200 leading-relaxed">
+    Read each question carefully. Choose the best answer and
+    understand why it is correct. Practice regularly to improve
+    your English communication skills.
+   </p>
+  </div>
+ </aside>
 
-  <footer class="text-center py-10 text-sm text-slate-400">
-    <p>© 2026 EnglishLab Interactive Simulator</p>
-    <p class="mt-1">Learn • Practice • Improve</p>
-  </footer>
+ <section class="lg:col-span-8">
+  <div class="bg-white border rounded-2xl p-5 md:p-7">
+
+   <div class="flex justify-between items-center mb-5 gap-3">
+    <div>
+     <p class="text-xs text-blue-600 font-bold uppercase">Current Lesson</p>
+     <h3 id="categoryTitle" class="text-xl font-bold mt-1">Greeting & Introduction</h3>
+     <p id="currentPlayer" class="text-xs text-slate-400 mt-1">Participant: Not registered</p>
+    </div>
+    <span id="questionNumber" class="bg-blue-50 text-blue-700 px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap">
+     1 / 8
+    </span>
+   </div>
+
+   <div class="w-full bg-slate-100 h-2 rounded-full mb-6">
+    <div id="progress" class="bg-blue-600 h-2 rounded-full transition-all" style="width:12.5%"></div>
+   </div>
+
+   <div id="quizContent">
+    <div class="bg-slate-50 rounded-xl p-5 mb-6">
+     <p class="text-xs text-slate-400 font-semibold mb-3">QUESTION</p>
+     <h4 id="question" class="text-lg font-semibold leading-relaxed"></h4>
+     <p id="translation" class="text-sm text-slate-500 mt-2"></p>
+    </div>
+
+    <div id="options" class="space-y-3"></div>
+
+    <div id="feedback" class="hidden mt-5 rounded-xl p-4 text-sm"></div>
+
+    <div class="flex justify-between gap-3 mt-7">
+     <button onclick="previousQuestion()" id="prevBtn"
+      class="px-5 py-3 border rounded-xl font-semibold text-sm hover:bg-slate-50">
+      ← Previous
+     </button>
+
+     <button onclick="nextQuestion()" id="nextBtn"
+      class="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold text-sm hover:bg-blue-700 disabled:opacity-40">
+      Next Question →
+     </button>
+    </div>
+   </div>
+
+   <!-- RESULT -->
+   <div id="result" class="hidden text-center py-10">
+    <div class="text-5xl mb-4">🏆</div>
+    <h3 class="text-2xl font-bold">Lesson Completed!</h3>
+    <p class="text-slate-500 mt-2" id="resultPlayer"></p>
+
+    <div class="bg-blue-50 rounded-2xl p-6 my-6">
+     <p class="text-sm text-slate-500">Your Result</p>
+     <h2 id="finalScore" class="text-5xl font-bold text-blue-600 my-2">0%</h2>
+     <p id="resultDetail" class="text-sm text-slate-600"></p>
+     <p id="resultMessage" class="font-semibold text-blue-700 mt-3"></p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3">
+     <button onclick="restartCategory()"
+      class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold">
+      Practice Again
+     </button>
+     <button onclick="nextCategory()"
+      class="bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold">
+      Next Category →
+     </button>
+    </div>
+   </div>
+
+  </div>
+ </section>
+</div>
+
+<!-- MATERIALS -->
+<section class="mt-12">
+ <div class="mb-5">
+  <p class="text-blue-600 font-bold text-xs">LEARNING MATERIAL</p>
+  <h2 class="text-2xl font-bold mt-1">English Expressions & Examples</h2>
+  <p class="text-slate-500 text-sm mt-1">
+   Learn common expressions used in daily life and at work.
+  </p>
+ </div>
+ <div id="materials" class="grid md:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="mt-12">
+ <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+  <div>
+   <p class="text-blue-600 text-xs font-bold">TOP PARTICIPANTS</p>
+   <h2 class="text-2xl font-bold mt-1">Leaderboard 🏆</h2>
+   <p class="text-sm text-slate-500 mt-1">
+    Participant scores and learning achievements.
+   </p>
+  </div>
+  <span class="bg-yellow-100 text-yellow-700 px-3 py-2 rounded-xl text-xs font-bold">
+   TOP SCORES
+  </span>
+ </div>
+
+ <div class="bg-white border rounded-2xl overflow-hidden">
+  <div class="overflow-x-auto">
+   <table class="w-full text-sm text-left">
+    <thead class="bg-slate-100 text-slate-500">
+     <tr>
+      <th class="p-4">Rank</th>
+      <th class="p-4">Participant</th>
+      <th class="p-4">Category</th>
+      <th class="p-4">Correct</th>
+      <th class="p-4">Score</th>
+     </tr>
+    </thead>
+    <tbody id="leaderboard">
+     <tr>
+      <td colspan="5" class="p-6 text-center text-slate-400">
+       No scores yet. Complete a quiz to appear here.
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <p class="text-xs text-slate-400 mt-3">
+  * Scores are stored locally in this browser.
+ </p>
+</section>
+
+<footer class="text-center py-10 text-sm text-slate-400">
+ <p>© 2026 EnglishLab Interactive Simulator</p>
+ <p class="mt-1">Learn • Practice • Improve</p>
+</footer>
 
 </main>
 
 <script>
+
+// ========================================
+// 1. QUESTION DATABASE
+// ========================================
+
 const lessons = [
 {
  title:"Greeting & Introduction",
+ icon:"👋",
  description:"Greeting people and introducing yourself.",
  examples:[
   ["Hello!","Halo!"],
@@ -180,6 +269,7 @@ const lessons = [
 },
 {
  title:"Offering Something",
+ icon:"🤝",
  description:"Offering help, food, drinks, or services.",
  examples:[
   ["Can I help you?","Bisa saya bantu?"],
@@ -201,6 +291,7 @@ const lessons = [
 },
 {
  title:"Saying Sorry & Thank",
+ icon:"🙏",
  description:"Apologizing and expressing gratitude.",
  examples:[
   ["I'm sorry.","Saya minta maaf."],
@@ -222,6 +313,7 @@ const lessons = [
 },
 {
  title:"Congratulating & Complimenting",
+ icon:"🎉",
  description:"Giving congratulations and compliments.",
  examples:[
   ["Congratulations on your success!","Selamat atas kesuksesanmu!"],
@@ -243,6 +335,7 @@ const lessons = [
 },
 {
  title:"Asking & Giving Information",
+ icon:"ℹ️",
  description:"Asking for and providing information.",
  examples:[
   ["Where do you live?","Di mana kamu tinggal?"],
@@ -264,6 +357,7 @@ const lessons = [
 },
 {
  title:"Asking & Giving Opinion",
+ icon:"💬",
  description:"Expressing and responding to opinions.",
  examples:[
   ["What do you think about this idea?","Apa pendapatmu tentang ide ini?"],
@@ -285,6 +379,7 @@ const lessons = [
 },
 {
  title:"Like & Dislike",
+ icon:"❤️",
  description:"Expressing preferences and dislikes.",
  examples:[
   ["I like listening to music.","Saya suka mendengarkan musik."],
@@ -306,50 +401,179 @@ const lessons = [
 }
 ];
 
+// ========================================
+// 2. APPLICATION STATE
+// ========================================
+
 let category = 0;
 let questionIndex = 0;
 let answers = {};
 let finished = {};
-let selected = null;
+let playerName = localStorage.getItem("englishPlayer") || "";
 
-function getKey() {
- return category + "-" + questionIndex;
+// ========================================
+// 3. PARTICIPANT SYSTEM
+// ========================================
+
+function savePlayer(){
+ const input = document.getElementById("playerInput");
+ const name = input.value.trim();
+
+ if(!name){
+  alert("Please enter your name first!");
+  input.focus();
+  return;
+ }
+
+ playerName = name;
+ localStorage.setItem("englishPlayer",playerName);
+
+ document.getElementById("playerStatus").textContent =
+  "✓ Welcome, "+playerName+"! You are ready to practice.";
+
+ document.getElementById("currentPlayer").textContent =
+  "Participant: "+playerName;
+
+ alert("Participant name saved successfully!");
 }
 
-function getAnsweredCount() {
- return Object.keys(answers).length;
+function loadPlayer(){
+ document.getElementById("playerInput").value = playerName;
+
+ document.getElementById("playerStatus").textContent =
+  playerName ? "✓ Welcome back, "+playerName+"!" :
+  "No participant registered.";
+
+ document.getElementById("currentPlayer").textContent =
+  "Participant: "+(playerName || "Not registered");
 }
 
-function getScore() {
- return Object.values(answers).filter(a => a.correct).length;
+// ========================================
+// 4. LEADERBOARD SYSTEM
+// ========================================
+
+function getLeaderboard(){
+ try{
+  return JSON.parse(localStorage.getItem("englishLeaderboard") || "[]");
+ }catch(e){
+  return [];
+ }
 }
 
-function renderCategories() {
+function saveLeaderboardScore(score,correct,categoryName){
+ if(!playerName) return;
+
+ let board = getLeaderboard();
+
+ const existing = board.findIndex(item =>
+  item.name.toLowerCase() === playerName.toLowerCase() &&
+  item.category === categoryName
+ );
+
+ if(existing >= 0){
+  if(score > board[existing].score){
+   board[existing].score = score;
+   board[existing].correct = correct;
+  }
+ }else{
+  board.push({
+   name:playerName,
+   category:categoryName,
+   correct:correct,
+   score:score
+  });
+ }
+
+ board.sort((a,b)=>b.score-a.score);
+
+ localStorage.setItem("englishLeaderboard",JSON.stringify(board));
+
+ renderLeaderboard();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+function renderLeaderboard(){
+ const board = getLeaderboard();
+ const tbody = document.getElementById("leaderboard");
+
+ if(!board.length){
+  tbody.innerHTML = `
+   <tr>
+    <td colspan="5" class="p-6 text-center text-slate-400">
+     No scores yet. Complete a quiz to appear here.
+    </td>
+   </tr>`;
+  return;
+ }
+
+ tbody.innerHTML = board.map((item,index)=>`
+  <tr class="border-t hover:bg-slate-50">
+   <td class="p-4 font-bold">
+    ${index===0?"🥇":index===1?"🥈":index===2?"🥉":index+1}
+   </td>
+   <td class="p-4 font-semibold">${escapeHTML(item.name)}</td>
+   <td class="p-4">${escapeHTML(item.category)}</td>
+   <td class="p-4">${item.correct}/8</td>
+   <td class="p-4">
+    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg font-bold">
+     ${item.score}%
+    </span>
+   </td>
+  </tr>
+ `).join("");
+}
+
+// ========================================
+// 5. CATEGORY SYSTEM
+// ========================================
+
+function renderCategories(){
  const el = document.getElementById("categories");
- el.innerHTML = lessons.map((lesson,i) => `
+
+ el.innerHTML = lessons.map((lesson,i)=>`
   <button onclick="selectCategory(${i})"
    class="w-full text-left p-3 rounded-xl border flex items-center gap-3 transition
-   ${category===i ? 'active-category border-blue-600':'hover:bg-slate-50 border-slate-100'}">
+   ${category===i?"active-category border-blue-600":"hover:bg-slate-50 border-slate-100"}">
+
+   <span class="text-xl">${lesson.icon}</span>
+
    <span class="flex-1 min-w-0">
     <span class="block text-sm font-semibold">${i+1}. ${lesson.title}</span>
-    <span class="block text-xs ${category===i?'text-blue-100':'text-slate-400'}">
-      ${lesson.questions.length} Questions
+    <span class="block text-xs ${category===i?"text-blue-100":"text-slate-400"}">
+     ${lesson.questions.length} Questions
     </span>
    </span>
-   <span class="text-xs">${finished[i] ? '✓' : ''}</span>
+
+   <span class="text-xs">${finished[i]?"✓":""}</span>
   </button>
  `).join("");
 }
 
-function renderMaterials() {
- document.getElementById("materials").innerHTML = lessons.map((lesson,i)=>`
+// ========================================
+// 6. LEARNING MATERIALS
+// ========================================
+
+function renderMaterials(){
+ document.getElementById("materials").innerHTML =
+ lessons.map((lesson,i)=>`
   <div class="bg-white border rounded-2xl p-5">
    <div class="flex items-center gap-3 mb-4">
+    <span class="text-2xl">${lesson.icon}</span>
     <div>
      <h3 class="font-bold">${lesson.title}</h3>
      <p class="text-xs text-slate-400">${lesson.description}</p>
     </div>
    </div>
+
    <div class="space-y-3">
     ${lesson.examples.map(ex=>`
      <div class="border-t pt-3">
@@ -362,121 +586,241 @@ function renderMaterials() {
  `).join("");
 }
 
-function updateStats() {
- document.getElementById("totalScore").textContent = getScore();
- document.getElementById("completed").textContent =
-  `${getAnsweredCount()}/${lessons.reduce((n,l)=>n+l.questions.length,0)}`;
+// ========================================
+// 7. STATISTICS
+// ========================================
+
+function getAnsweredCount(){
+ return Object.keys(answers).length;
 }
 
-function selectCategory(i) {
+function getScore(){
+ return Object.values(answers).filter(a=>a.correct).length;
+}
+
+function updateStats(){
+ document.getElementById("totalScore").textContent = getScore();
+
+ document.getElementById("completed").textContent =
+  getAnsweredCount()+"/56";
+}
+
+// ========================================
+// 8. QUIZ NAVIGATION
+// ========================================
+
+function getKey(){
+ return category+"-"+questionIndex;
+}
+
+function selectCategory(i){
  category = i;
  questionIndex = 0;
+
  renderCategories();
  renderQuiz();
 }
 
-function renderQuiz() {
+function renderQuiz(){
  const lesson = lessons[category];
  const q = lesson.questions[questionIndex];
  const key = getKey();
  const previous = answers[key];
 
  document.getElementById("categoryTitle").textContent = lesson.title;
+
+ document.getElementById("currentPlayer").textContent =
+  "Participant: "+(playerName || "Not registered");
+
  document.getElementById("questionNumber").textContent =
-  `${questionIndex+1} / ${lesson.questions.length}`;
+  (questionIndex+1)+" / "+lesson.questions.length;
+
  document.getElementById("progress").style.width =
-  `${((questionIndex+1)/lesson.questions.length)*100}%`;
+  ((questionIndex+1)/lesson.questions.length*100)+"%";
+
  document.getElementById("question").textContent = q[0];
- document.getElementById("translation").textContent = q[3].includes("berarti") ? "" : "";
- document.getElementById("options").innerHTML = q[1].map((option,i)=>`
-  <button onclick="checkAnswer(${i})"
-   ${previous ? "disabled" : ""}
-   class="option w-full border border-slate-200 rounded-xl p-4 text-left text-sm font-medium
-   ${previous && i===q[2]?'correct':''}
-   ${previous && previous.choice===i && !previous.correct?'wrong':''}">
-   <span class="inline-flex w-7 h-7 rounded-lg bg-slate-100 items-center justify-center mr-3 text-xs">
-    ${String.fromCharCode(65+i)}
-   </span>${option}
-  </button>
- `).join("");
+ document.getElementById("translation").textContent =
+  "Choose the best answer.";
+
+ document.getElementById("options").innerHTML =
+  q[1].map((option,i)=>`
+   <button onclick="checkAnswer(${i})"
+    ${previous?"disabled":""}
+    class="option w-full border border-slate-200 rounded-xl p-4 text-left text-sm font-medium
+    ${previous&&i===q[2]?"correct":""}
+    ${previous&&previous.choice===i&&!previous.correct?"wrong":""}">
+
+    <span class="inline-flex w-7 h-7 rounded-lg bg-slate-100 items-center justify-center mr-3 text-xs">
+     ${String.fromCharCode(65+i)}
+    </span>
+
+    ${option}
+   </button>
+  `).join("");
 
  const feedback = document.getElementById("feedback");
+
  feedback.classList.toggle("hidden",!previous);
- if(previous) {
-  feedback.className = `mt-5 rounded-xl p-4 text-sm ${previous.correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800'}`;
-  feedback.innerHTML = `<b>${previous.correct?'✓ Correct!':'✗ Incorrect!'}</b><br>
-   ${q[3]} ${!previous.correct?'<br>Correct answer: '+q[1][q[2]]:''}`;
+
+ if(previous){
+  feedback.className =
+   "mt-5 rounded-xl p-4 text-sm "+
+   (previous.correct?"bg-green-50 text-green-800":"bg-red-50 text-red-800");
+
+  feedback.innerHTML = `
+   <b>${previous.correct?"✓ Correct!":"✗ Incorrect!"}</b>
+   <p class="mt-2">${escapeHTML(q[3])}</p>
+   ${!previous.correct?
+    "<p class='mt-2 font-semibold'>Correct answer: "+escapeHTML(q[1][q[2]])+"</p>":""}
+  `;
  }
 
- document.getElementById("prevBtn").disabled = questionIndex===0;
+ document.getElementById("prevBtn").disabled =
+  questionIndex===0;
+
  document.getElementById("nextBtn").disabled = !previous;
+
  document.getElementById("nextBtn").textContent =
-  questionIndex===lesson.questions.length-1 ? "See Results →":"Next Question →";
+  questionIndex===lesson.questions.length-1 ?
+  "See Results →":"Next Question →";
 
  document.getElementById("quizContent").classList.remove("hidden");
  document.getElementById("result").classList.add("hidden");
+
  updateStats();
 }
 
-function checkAnswer(choice) {
+// ========================================
+// 9. ANSWER CHECKING
+// ========================================
+
+function checkAnswer(choice){
+ if(!playerName){
+  alert("Please enter your name before starting!");
+  document.getElementById("playerInput").focus();
+  return;
+ }
+
  const q = lessons[category].questions[questionIndex];
  const key = getKey();
+
  if(answers[key]) return;
 
  answers[key] = {
-  choice,
+  choice:choice,
   correct:choice===q[2]
  };
+
  renderQuiz();
 }
 
-function nextQuestion() {
+function nextQuestion(){
  if(!answers[getKey()]) return;
 
- if(questionIndex < lessons[category].questions.length-1) {
+ if(questionIndex<lessons[category].questions.length-1){
   questionIndex++;
   renderQuiz();
- } else {
+ }else{
   showResult();
  }
 }
 
-function previousQuestion() {
- if(questionIndex>0) {
+function previousQuestion(){
+ if(questionIndex>0){
   questionIndex--;
   renderQuiz();
  }
 }
 
-function showResult() {
+// ========================================
+// 10. RESULT SYSTEM
+// ========================================
+
+function showResult(){
  const lesson = lessons[category];
+
  const result = lesson.questions.reduce((n,q,i)=>
   n+(answers[category+"-"+i]?.correct?1:0),0);
- const percentage = Math.round(result/lesson.questions.length*100);
+
+ const percentage = Math.round(
+  result/lesson.questions.length*100
+ );
 
  finished[category] = true;
+
+ saveLeaderboardScore(
+  percentage,
+  result,
+  lesson.title
+ );
+
  document.getElementById("quizContent").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
- document.getElementById("finalScore").textContent = percentage+"%";
+
+ document.getElementById("resultPlayer").textContent =
+  "Participant: "+playerName;
+
+ document.getElementById("finalScore").textContent =
+  percentage+"%";
+
  document.getElementById("resultDetail").textContent =
-  `You answered ${result} out of ${lesson.questions.length} questions correctly.`;
+  "You answered "+result+" out of "+lesson.questions.length+
+  " questions correctly.";
+
+ let message = "";
+
+ if(percentage===100){
+  message="Perfect! Excellent work! 🌟";
+ }else if(percentage>=75){
+  message="Great job! Keep improving! 🎉";
+ }else if(percentage>=50){
+  message="Good effort! Keep practicing! 💪";
+ }else{
+  message="Don't give up! Practice makes perfect! 📚";
+ }
+
+ document.getElementById("resultMessage").textContent=message;
+
  renderCategories();
  updateStats();
 }
 
-function restartCategory() {
+function restartCategory(){
  lessons[category].questions.forEach((q,i)=>{
   delete answers[category+"-"+i];
  });
+
  delete finished[category];
- questionIndex = 0;
+
+ questionIndex=0;
+
  renderCategories();
  renderQuiz();
 }
 
+function nextCategory(){
+ if(category<lessons.length-1){
+  category++;
+ }else{
+  category=0;
+ }
+
+ questionIndex=0;
+ renderCategories();
+ renderQuiz();
+}
+
+// ========================================
+// 11. INITIALIZE APPLICATION
+// ========================================
+
+loadPlayer();
 renderCategories();
 renderMaterials();
+renderLeaderboard();
 renderQuiz();
+
 </script>
+
 </body>
 </html>
